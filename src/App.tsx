@@ -12,6 +12,7 @@ import {
   type Exercise, type Focus, type Level, type Location,
 } from "./data";
 import { PoseDiagram } from "./Pose";
+import { InstallButton } from "./InstallButton";
 import heroUrl from "./assets/hero.svg";
 
 type Session = ApiResponse<typeof api, "getHome">["sessions"][number];
@@ -411,6 +412,7 @@ export function App() {
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-1.5">
                   <Trophy size={16} className="text-[var(--teal)]" /> {finishedSessions.length} concluído{finishedSessions.length === 1 ? "" : "s"} no total
                 </span>
+                <InstallButton />
               </div>
             </section>
 
