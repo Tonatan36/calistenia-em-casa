@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Archivo", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f3f1fb;
+  --surface: #ffffff;
+  --surface-alt: #e9e4f8;
+  --text: #1b1f3b;
+  --dim: #5d6285;
+  --border: #ddd5f2;
+  --accent: #ff5a3c;
+  --on-accent: #ffffff;
+  --ink: #1b1f3b;
+  --ink-soft: #8b90b8;
+  --coral: #ff5a3c;
+  --teal: #0e9594;
+  --yellow: #ffc53d;
+  --lilac: #c9bdf2;
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14162b;
+    --surface: #1f2242;
+    --surface-alt: #2a2e55;
+    --text: #f2f0ff;
+    --dim: #a7abd0;
+    --border: #363b6b;
+    --accent: #ff6b4d;
+    --on-accent: #ffffff;
+    --ink: #f2f0ff;
+    --ink-soft: #7c82b5;
+    --lilac: #4a4380;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Diagramas de exercício: movimento em loop */
+@keyframes pose-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@keyframes pose-squat { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(6px); } }
+@keyframes pose-push { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@keyframes pose-swing { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes pose-hold { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.5px); } }
+@keyframes pose-climb { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(3px); } 75% { transform: translateY(-2px); } }
+@keyframes pose-lift { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-4px); } }
+
+.pose-anim { transform-origin: 100px 80px; animation-duration: 1.8s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.pose-bob { animation-name: pose-bob; }
+.pose-squat { animation-name: pose-squat; }
+.pose-push { animation-name: pose-push; }
+.pose-swing { animation-name: pose-swing; }
+.pose-hold { animation-name: pose-hold; animation-duration: 2.6s; }
+.pose-climb { animation-name: pose-climb; animation-duration: 0.9s; }
+.pose-lift { animation-name: pose-lift; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pose-anim { animation: none; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
